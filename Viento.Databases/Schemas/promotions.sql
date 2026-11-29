@@ -1,0 +1,2 @@
+CREATE SCHEMA [promotions] AUTHORIZATION [dbo];
+GO

@@ -1,0 +1,2 @@
+CREATE SCHEMA [shipping] AUTHORIZATION [dbo];
+GO

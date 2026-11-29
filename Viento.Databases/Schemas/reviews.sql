@@ -1,0 +1,2 @@
+CREATE SCHEMA [reviews] AUTHORIZATION [dbo];
+GO

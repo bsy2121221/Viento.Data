@@ -1,0 +1,183 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>Viento.Databases</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{2ee94f83-4ee9-4e6a-be00-e7b7ac340e16}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>Viento.Databases</RootNamespace>
+    <AssemblyName>Viento.Databases</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="Tables\people" />
+    <Folder Include="Tables\identity" />
+    <Folder Include="Stored Procedures\people" />
+    <Folder Include="Stored Procedures\identity" />
+    <Folder Include="Seed" />
+    <Folder Include="Tables" />
+    <Folder Include="Stored Procedures" />
+    <Folder Include="Views" />
+    <Folder Include="Functions" />
+    <Folder Include="Types" />
+    <Folder Include="Schemas" />
+    <Folder Include="Tables\dbo" />
+    <Folder Include="Stored Procedures\dbo" />
+    <Folder Include="Scripts" />
+    <Folder Include="Tables\sellers" />
+    <Folder Include="Stored Procedures\sellers" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="Tables\sellers\SellerAddresses.sql" />
+    <Build Include="Tables\sellers\SellerAgreements.sql" />
+    <Build Include="Tables\sellers\SellerBankAccounts.sql" />
+    <Build Include="Tables\sellers\SellerBusinessDetails.sql" />
+    <Build Include="Tables\sellers\SellerCategories.sql" />
+    <Build Include="Tables\sellers\SellerContacts.sql" />
+    <Build Include="Tables\sellers\SellerDocuments.sql" />
+    <Build Include="Tables\sellers\SellerOnboardingSteps.sql" />
+    <Build Include="Tables\sellers\Sellers.sql" />
+    <Build Include="Tables\sellers\SellerStatusHistory.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerAddress_Remove.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerAddress_Set.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerAgreement_Accept.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerBank_Save.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerBusiness_Save.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerDocuments_RefreshStep.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerDocument_Add.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerDocument_Delete.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerDocument_Get.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerDocument_Review.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerPersonal_Complete.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerStep_Mark.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerStore_Save.sql" />
+    <Build Include="Stored Procedures\sellers\usp_SellerStore_SetLogo.sql" />
+    <Build Include="Stored Procedures\sellers\usp_Seller_AssertEditable.sql" />
+    <Build Include="Stored Procedures\sellers\usp_Seller_ChangeStatus.sql" />
+    <Build Include="Stored Procedures\sellers\usp_Seller_Create.sql" />
+    <Build Include="Stored Procedures\sellers\usp_Seller_Get.sql" />
+    <Build Include="Stored Procedures\sellers\usp_Seller_GetOnboarding.sql" />
+    <Build Include="Stored Procedures\sellers\usp_Seller_IsSlugAvailable.sql" />
+    <Build Include="Stored Procedures\sellers\usp_Seller_List.sql" />
+    <Build Include="Stored Procedures\sellers\usp_Seller_StatusCounts.sql" />
+    <Build Include="Stored Procedures\sellers\usp_Seller_Submit.sql" />
+    <Build Include="Stored Procedures\people\usp_Address_Save.sql" />
+    <Build Include="Stored Procedures\people\usp_Person_UpdateBasic.sql" />
+    <Build Include="Stored Procedures\people\usp_State_List.sql" />
+    <Build Include="Stored Procedures\people\usp_Pincode_Get.sql" />
+    <Build Include="Stored Procedures\people\usp_Person_Update.sql" />
+    <Build Include="Stored Procedures\people\usp_Person_GetById.sql" />
+    <Build Include="Stored Procedures\people\usp_Person_Create.sql" />
+    <Build Include="Stored Procedures\people\usp_PersonAddress_Update.sql" />
+    <Build Include="Stored Procedures\people\usp_PersonAddress_SetDefault.sql" />
+    <Build Include="Stored Procedures\people\usp_PersonAddress_List.sql" />
+    <Build Include="Stored Procedures\people\usp_PersonAddress_Delete.sql" />
+    <Build Include="Stored Procedures\people\usp_PersonAddress_Create.sql" />
+    <Build Include="Stored Procedures\people\usp_Country_List.sql" />
+    <Build Include="Stored Procedures\identity\usp_User_SetPerson.sql" />
+    <Build Include="Stored Procedures\identity\usp_User_RegisterByMobile.sql" />
+    <Build Include="Stored Procedures\identity\usp_User_RecordLoginFailure.sql" />
+    <Build Include="Stored Procedures\identity\usp_User_RecordLogin.sql" />
+    <Build Include="Stored Procedures\identity\usp_User_GetAuth.sql" />
+    <Build Include="Stored Procedures\identity\usp_User_ExistsAnyAdmin.sql" />
+    <Build Include="Stored Procedures\identity\usp_User_CreateAdmin.sql" />
+    <Build Include="Stored Procedures\identity\usp_RefreshToken_Rotate.sql" />
+    <Build Include="Stored Procedures\identity\usp_RefreshToken_Revoke.sql" />
+    <Build Include="Stored Procedures\identity\usp_RefreshToken_Create.sql" />
+    <Build Include="Stored Procedures\identity\usp_Otp_Verify.sql" />
+    <Build Include="Stored Procedures\identity\usp_Otp_Create.sql" />
+    <Build Include="Tables\people\States.sql" />
+    <Build Include="Tables\people\Pincodes.sql" />
+    <Build Include="Tables\people\Persons.sql" />
+    <Build Include="Tables\people\PersonAddresses.sql" />
+    <Build Include="Tables\people\Countries.sql" />
+    <Build Include="Tables\people\Addresses.sql" />
+    <Build Include="Tables\identity\Users.sql" />
+    <Build Include="Tables\identity\UserRoles.sql" />
+    <Build Include="Tables\identity\Roles.sql" />
+    <Build Include="Tables\identity\RolePermissions.sql" />
+    <Build Include="Tables\identity\RefreshTokens.sql" />
+    <Build Include="Tables\identity\Permissions.sql" />
+    <Build Include="Tables\identity\OtpRequests.sql" />
+    <Build Include="Tables\identity\LoginAudit.sql" />
+    <Build Include="Schemas\cart.sql" />
+    <Build Include="Schemas\catalog.sql" />
+    <Build Include="Schemas\content.sql" />
+    <Build Include="Schemas\finance.sql" />
+    <Build Include="Schemas\identity.sql" />
+    <Build Include="Schemas\inventory.sql" />
+    <Build Include="Schemas\notifications.sql" />
+    <Build Include="Schemas\ordering.sql" />
+    <Build Include="Schemas\payments.sql" />
+    <Build Include="Schemas\people.sql" />
+    <Build Include="Schemas\promotions.sql" />
+    <Build Include="Schemas\reporting.sql" />
+    <Build Include="Schemas\reviews.sql" />
+    <Build Include="Schemas\sellers.sql" />
+    <Build Include="Schemas\shipping.sql" />
+    <Build Include="Schemas\support.sql" />
+    <Build Include="Tables\dbo\OutboxMessages.sql" />
+    <Build Include="Stored Procedures\dbo\usp_System_Ping.sql" />
+    <Build Include="Stored Procedures\dbo\usp_System_ThrowTest.sql" />
+    <Build Include="Stored Procedures\dbo\usp_Outbox_Enqueue.sql" />
+    <Build Include="Stored Procedures\dbo\usp_Outbox_ClaimPending.sql" />
+    <Build Include="Stored Procedures\dbo\usp_Outbox_MarkProcessed.sql" />
+    <Build Include="Stored Procedures\dbo\usp_Outbox_MarkFailed.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Scripts\Phase1_Deploy.sql" />
+    <None Include="Scripts\Phase2_Deploy.sql" />
+    <None Include="Scripts\Phase2_LoginRoleCleanup.sql" />
+    <None Include="Seed\people.Pincodes.sql" />
+    <None Include="Seed\people.Countries_States.sql" />
+    <None Include="Seed\identity.Roles_Permissions.sql" />
+    <None Include="Scripts\Phase0_Deploy.sql" />
+    <None Include="README.md" />
+  </ItemGroup>
+</Project>

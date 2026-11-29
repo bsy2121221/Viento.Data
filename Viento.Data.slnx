@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Viento.Databases/Viento.Databases.sqlproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
