@@ -16,14 +16,35 @@ SQL source for the VIENTO database. Scripts are **run manually in SSMS**; nothin
 | 1 | `Scripts/Phase1_Deploy.sql` | `people` (countries, states, PIN codes, persons, addresses, address book) and `identity` (users, roles, permissions, OTPs, refresh tokens, login audit) tables, 23 procedures, seed data |
 | 2 | `Scripts/Phase2_Deploy.sql` | `sellers` (sellers, business details, addresses, contacts, bank accounts, KYC documents, onboarding steps, categories, status history, agreements) tables, 23 seller procedures, 2 new `people` procedures (`usp_Address_Save`, `usp_Person_UpdateBasic`). No seed data |
 | 2 (fix) | `Scripts/Phase2_LoginRoleCleanup.sql` | One-time data fix after the "one login by role" change: removes the Customer role that the customer page wrongly added to admin and seller users, and signs admins out. Run once after `Phase2_Deploy.sql` |
+| 3 | `Scripts/Phase3_Deploy.sql` | `catalog` (categories, brands, attributes and values, category attributes, products, variants, variant and product attribute values, specs, highlights, images, status history) and `inventory` (stock, stock movements) tables, 6 table types, 27 catalog/inventory procedures, 2 new seller procedures, `sellers.SellerCategories.CategoryId`. Seed: category tree (12 + 31 sub-categories), Colour/Size/Shoe size/Material/Occasion, the VIENTo brand, the **VIENTo Official Store** seller and its 17 products |
+
+**Phase 3, before you run it:** the official store needs an owner login. `Seed/sellers.OfficialStore.sql` creates a
+seller user on `@OwnerMobile` (default `+919000000000`). Change it in `Phase3_Deploy.sql` (search for `@OwnerMobile`)
+to a mobile the VIENTo team controls; it must not be an admin's number. Sign in on `/sell` with that number to manage
+the official products. The script is saved as UTF-8 with a BOM so SSMS keeps characters such as "–" and "é".
+
+**Catalogue reads across schemas (Phase 3):** catalog and inventory procedures only **write** their own schema. The
+storefront and panel read procedures (`usp_Product_Search`, `usp_Product_Get`, `usp_Product_List`,
+`usp_Category_List`, `usp_Variant_GetMany`, `inventory.usp_Stock_List`) also **read** `sellers.Sellers` (store name, only
+approved sellers are shown) and `inventory.Stock` / `catalog` (availability, names) for display. `usp_SellerStore_Save`
+reads `catalog.Categories` to resolve `CategoryId`. This is the same read-only exception as reporting procedures.
+
+**Search:** `usp_Product_Search` matches every search word against `Products.SearchText` (name, brand, categories,
+options, product code, SKUs), kept up to date by `usp_Product_RefreshListing`. SQL Server Express/LocalDB may not include
+Full-Text Search, so it is not required. Measured on LocalDB with 10,000 live products: about 60 to 170 ms per search page
+including facets. A full-text index can replace the `LIKE` match later without changing the procedure's parameters or results.
+
+**Product status:** 1 Draft, 2 Pending, 3 Live, 4 Rejected, 5 Disabled (admin), 6 Paused (seller). Editing a live
+product's details sends it back to Pending (the official store is auto-approved). Price and stock changes from the
+inventory screen do not need approval.
 
 **Sellers and cross-schema reads:** seller procedures only **write** to `[sellers]`. Addresses and person names are
 written through `people` procedures in the same unit of work. The admin queue and onboarding read procedures
 (`usp_Seller_List`, `usp_Seller_GetOnboarding`, `usp_Seller_ChangeStatus` result) **read** `identity.Users`,
 `people.Persons` and `people.Addresses` for display only, the same exception as reporting procedures.
 
-**Seller categories:** `sellers.SellerCategories` stores the category **slug** until `catalog.Categories` exists
-(Phase 3). Phase 3 adds a `CategoryId` column and back-fills it from the slug.
+**Seller categories:** `sellers.SellerCategories` stored the category **slug** in Phase 2. Phase 3 added a
+`CategoryId` column (FK to `catalog.Categories`), back-filled from the slug; sellers choose top-level categories.
 
 Run the phase scripts in order. Seed scripts live in `Seed/` and are included in the deploy script of their phase.
 

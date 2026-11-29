@@ -72,6 +72,12 @@
     <Folder Include="Scripts" />
     <Folder Include="Tables\sellers" />
     <Folder Include="Stored Procedures\sellers" />
+    <Folder Include="Tables\catalog" />
+    <Folder Include="Tables\inventory" />
+    <Folder Include="Stored Procedures\catalog" />
+    <Folder Include="Stored Procedures\inventory" />
+    <Folder Include="Types\catalog" />
+    <Folder Include="Types\inventory" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="Tables\sellers\SellerAddresses.sql" />
@@ -169,6 +175,56 @@
     <Build Include="Stored Procedures\dbo\usp_Outbox_ClaimPending.sql" />
     <Build Include="Stored Procedures\dbo\usp_Outbox_MarkProcessed.sql" />
     <Build Include="Stored Procedures\dbo\usp_Outbox_MarkFailed.sql" />
+    <Build Include="Tables\catalog\Attributes.sql" />
+    <Build Include="Tables\catalog\AttributeValues.sql" />
+    <Build Include="Tables\catalog\Brands.sql" />
+    <Build Include="Tables\catalog\Categories.sql" />
+    <Build Include="Tables\catalog\CategoryAttributes.sql" />
+    <Build Include="Tables\catalog\ProductAttributeValues.sql" />
+    <Build Include="Tables\catalog\ProductHighlights.sql" />
+    <Build Include="Tables\catalog\ProductImages.sql" />
+    <Build Include="Tables\catalog\Products.sql" />
+    <Build Include="Tables\catalog\ProductSpecs.sql" />
+    <Build Include="Tables\catalog\ProductStatusHistory.sql" />
+    <Build Include="Tables\catalog\ProductVariants.sql" />
+    <Build Include="Tables\catalog\VariantAttributeValues.sql" />
+    <Build Include="Tables\inventory\Stock.sql" />
+    <Build Include="Tables\inventory\StockMovements.sql" />
+    <Build Include="Types\catalog\IdListTvp.sql" />
+    <Build Include="Types\catalog\TextPairTvp.sql" />
+    <Build Include="Types\catalog\VariantPriceTvp.sql" />
+    <Build Include="Types\catalog\VariantTvp.sql" />
+    <Build Include="Types\catalog\VariantValueTvp.sql" />
+    <Build Include="Types\inventory\StockSetTvp.sql" />
+    <Build Include="Stored Procedures\catalog\usp_AttributeValue_Save.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Attribute_List.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Attribute_Save.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Brand_List.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Brand_Save.sql" />
+    <Build Include="Stored Procedures\catalog\usp_CategoryAttribute_Set.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Category_GetAttributes.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Category_List.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Category_Save.sql" />
+    <Build Include="Stored Procedures\catalog\usp_ProductImage_Add.sql" />
+    <Build Include="Stored Procedures\catalog\usp_ProductImage_Delete.sql" />
+    <Build Include="Stored Procedures\catalog\usp_ProductImage_Reorder.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Product_ChangeStatus.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Product_Delete.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Product_Get.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Product_List.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Product_RefreshListing.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Product_Save.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Product_Search.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Product_SetFeatured.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Product_StatusCounts.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Product_Submit.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Variant_GetMany.sql" />
+    <Build Include="Stored Procedures\catalog\usp_Variant_UpdatePrices.sql" />
+    <Build Include="Stored Procedures\inventory\usp_Stock_List.sql" />
+    <Build Include="Stored Procedures\inventory\usp_Stock_Set.sql" />
+    <Build Include="Stored Procedures\inventory\usp_Stock_Summary.sql" />
+    <Build Include="Stored Procedures\sellers\usp_Seller_GetPublic.sql" />
+    <Build Include="Stored Procedures\sellers\usp_Seller_ListPublic.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Scripts\Phase1_Deploy.sql" />
@@ -178,6 +234,10 @@
     <None Include="Seed\people.Countries_States.sql" />
     <None Include="Seed\identity.Roles_Permissions.sql" />
     <None Include="Scripts\Phase0_Deploy.sql" />
+    <None Include="Scripts\Phase3_Deploy.sql" />
+    <None Include="Seed\catalog.Categories_Attributes.sql" />
+    <None Include="Seed\sellers.OfficialStore.sql" />
+    <None Include="Seed\catalog.OfficialStoreProducts.sql" />
     <None Include="README.md" />
   </ItemGroup>
 </Project>

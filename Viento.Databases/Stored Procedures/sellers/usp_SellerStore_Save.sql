@@ -1,5 +1,6 @@
 -- Saves the Store profile step (6): store name, public link (slug), description, support contacts and the
 -- categories the seller wants to sell in (@CategorySlugs = comma-separated slugs, 1 to 10).
+-- Phase 3: each slug must be an active top-level category in catalog.Categories (read only, to resolve CategoryId).
 CREATE OR ALTER PROCEDURE [sellers].[usp_SellerStore_Save]
     @SellerId      BIGINT,
     @StoreName     NVARCHAR (100),
@@ -37,6 +38,10 @@ BEGIN
     IF (SELECT COUNT(*) FROM @Categories) > 10
         THROW 54400, N'Sellers.TooManyCategories|Choose up to 10 categories.', 1;
 
+    IF EXISTS (SELECT 1 FROM @Categories x
+               WHERE NOT EXISTS (SELECT 1 FROM [catalog].[Categories] c WHERE c.[Slug] = x.[Slug] AND c.[ParentId] IS NULL AND c.[IsActive] = 1))
+        THROW 54400, N'Sellers.InvalidCategory|One of the selected categories is not available.', 1;
+
     BEGIN TRAN;
 
     EXEC [sellers].[usp_Seller_AssertEditable] @SellerId = @SellerId;
@@ -59,8 +64,10 @@ BEGIN
 
     DELETE FROM [sellers].[SellerCategories] WHERE [SellerId] = @SellerId;
 
-    INSERT INTO [sellers].[SellerCategories] ([SellerId], [CategorySlug], [CreatedAt])
-    SELECT @SellerId, [Slug], @Now FROM @Categories;
+    INSERT INTO [sellers].[SellerCategories] ([SellerId], [CategorySlug], [CategoryId], [CreatedAt])
+    SELECT @SellerId, x.[Slug], c.[Id], @Now
+    FROM @Categories x
+    JOIN [catalog].[Categories] c ON c.[Slug] = x.[Slug];
 
     EXEC [sellers].[usp_SellerStep_Mark] @SellerId = @SellerId, @Step = 6;
 
