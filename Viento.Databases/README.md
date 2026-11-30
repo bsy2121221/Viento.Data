@@ -18,6 +18,27 @@ SQL source for the VIENTO database. Scripts are **run manually in SSMS**; nothin
 | 2 (fix) | `Scripts/Phase2_LoginRoleCleanup.sql` | One-time data fix after the "one login by role" change: removes the Customer role that the customer page wrongly added to admin and seller users, and signs admins out. Run once after `Phase2_Deploy.sql` |
 | 3 | `Scripts/Phase3_Deploy.sql` | `catalog` (categories, brands, attributes and values, category attributes, products, variants, variant and product attribute values, specs, highlights, images, status history) and `inventory` (stock, stock movements) tables, 6 table types, 27 catalog/inventory procedures, 2 new seller procedures, `sellers.SellerCategories.CategoryId`. Seed: category tree (12 + 31 sub-categories), Colour/Size/Shoe size/Material/Occasion, the VIENTo brand, the **VIENTo Official Store** seller and its 17 products |
 
+| 4 | `Scripts/Phase4_Deploy.sql` | `cart` (carts, cart items, wishlists, recently viewed), `promotions` (coupons, coupon categories/products/sellers, coupon usage), `ordering` (checkout sessions, orders, order addresses, seller orders, order items, status history, order number counters), `payments` (payment intents, payment transactions, webhook events) and `inventory.StockReservations` tables, 3 table types, 41 procedures. Seed: the `promotions.manage` admin permission and 3 sample coupons (WELCOME100, SAVE10, FREESHIP) |
+
+**Phase 4 notes:**
+- **Checkout across modules.** Each procedure still writes only its own schema. Creating a checkout session
+  (`ordering.usp_CheckoutSession_Create` + `inventory.usp_Stock_Reserve`) and placing an order (`ordering.usp_Order_Place`
+  → `inventory.usp_Reservation_Commit` → `promotions.usp_CouponUsage_Record` → `cart.usp_Cart_RemoveOrdered` → outbox →
+  `payments.usp_PaymentIntent_Complete`) run in one unit of work in the API, the same pattern as seller onboarding.
+- **Pricing is calculated in the API** (`PricingEngine`), not in a stored procedure, so the cart, the checkout session and the
+  order always use the same rules. The priced result is stored as JSON in `CheckoutSessions.PricingSnapshot` and the order is
+  placed from it. `usp_Order_Place` re-checks that every amount adds up and matches the session.
+- **No overselling.** `usp_Stock_Reserve` uses `UPDATE … WHERE OnHand - Reserved >= Qty` under `UPDLOCK` and reserves all lines
+  or none. Reservations last 15 minutes (30 once an online payment starts) and are released every minute by the API job
+  (`usp_Reservation_ExpireStale`).
+- **Idempotent.** One order per checkout session (`Orders.CheckoutSessionId` is unique), one payment intent per session, and
+  one processed webhook per `(Gateway, EventId)`.
+- **Order status** values 1-11 are defined now; Phase 4 only uses 1 (Placed). Phase 5 adds fulfilment, cancellations and returns.
+- **Cross-schema reads for display:** `usp_Order_Get`, `usp_Coupon_List`, `usp_Coupon_Get` and `usp_Coupon_ListPublic` read
+  `sellers.Sellers` (store names). `sellers.usp_Seller_GetContacts` reads `identity.Users` / `people.Persons` (new-order alerts).
+  `catalog.usp_Product_GetCards` reads `sellers.Sellers` and `inventory.Stock` like the other storefront procedures.
+- Admins must **sign in again** after running the script so their token carries `promotions.manage`.
+
 **Phase 3, before you run it:** the official store needs an owner login. `Seed/sellers.OfficialStore.sql` creates a
 seller user on `@OwnerMobile` (default `+919000000000`). Change it in `Phase3_Deploy.sql` (search for `@OwnerMobile`)
 to a mobile the VIENTo team controls; it must not be an admin's number. Sign in on `/sell` with that number to manage
