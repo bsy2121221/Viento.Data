@@ -5,6 +5,7 @@
 -- PaymentStatus: 1 = Pending (COD, collected on delivery), 2 = Paid, 3 = Refunded, 4 = PartiallyRefunded.
 -- Amounts: prices include GST. GrandTotal = ItemsTotal - DiscountTotal + ShippingTotal + CodFee. TaxTotal is the
 -- GST contained in the item amounts (for information and invoices).
+-- RefundedTotal = completed refunds (Phase 5); PaymentStatus becomes Refunded / PartiallyRefunded from it.
 -- Buyer* columns are a snapshot of the buyer's contact details when the order was placed.
 CREATE TABLE [ordering].[Orders]
 (
@@ -29,6 +30,9 @@ CREATE TABLE [ordering].[Orders]
     [BuyerEmail]        NVARCHAR (256)   NULL,
     [PlacedAt]          DATETIME2 (3)    NOT NULL,
     [PaidAt]            DATETIME2 (3)    NULL,
+    [RefundedTotal]     DECIMAL (12, 2)  NOT NULL CONSTRAINT [DF_Orders_RefundedTotal] DEFAULT (0),
+    [DeliveredAt]       DATETIME2 (3)    NULL,
+    [CancelledAt]       DATETIME2 (3)    NULL,
     [CreatedAt]         DATETIME2 (3)    NOT NULL CONSTRAINT [DF_Orders_CreatedAt] DEFAULT (SYSUTCDATETIME()),
     [UpdatedAt]         DATETIME2 (3)    NULL,
     [RowVer]            ROWVERSION       NOT NULL,

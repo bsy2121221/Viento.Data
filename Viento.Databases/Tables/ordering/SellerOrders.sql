@@ -1,6 +1,8 @@
 -- The part of an order fulfilled by one seller (one per seller in the order). SubOrderNumber = OrderNumber + "-" + n.
 -- Status: see ordering.OrderItems. Total = ItemsTotal - DiscountTotal + ShippingFee.
 -- DiscountTotal is split by who funds it: PlatformDiscount (VIENTO coupon) and SellerDiscount (seller coupon).
+-- Fulfilment (Phase 5): Placed -> Confirmed (AcceptedAt) -> Packed (parcel weight and size) -> ReadyToShip (label) ->
+-- Shipped -> OutForDelivery -> Delivered, or Cancelled / Rto. Statuses 9 and 10 are used by order items only.
 -- Commission, Tcs and NetPayable are filled in by Finance (Phase 7) and stay NULL until then.
 CREATE TABLE [ordering].[SellerOrders]
 (
@@ -20,6 +22,16 @@ CREATE TABLE [ordering].[SellerOrders]
     [Commission]       DECIMAL (12, 2) NULL,
     [Tcs]              DECIMAL (12, 2) NULL,
     [NetPayable]       DECIMAL (12, 2) NULL,
+    [WeightGrams]      INT             NULL,
+    [LengthCm]         DECIMAL (6, 1)  NULL,
+    [BreadthCm]        DECIMAL (6, 1)  NULL,
+    [HeightCm]         DECIMAL (6, 1)  NULL,
+    [AcceptedAt]       DATETIME2 (3)   NULL,
+    [PackedAt]         DATETIME2 (3)   NULL,
+    [ReadyToShipAt]    DATETIME2 (3)   NULL,
+    [ShippedAt]        DATETIME2 (3)   NULL,
+    [DeliveredAt]      DATETIME2 (3)   NULL,
+    [CancelledAt]      DATETIME2 (3)   NULL,
     [CreatedAt]        DATETIME2 (3)   NOT NULL CONSTRAINT [DF_SellerOrders_CreatedAt] DEFAULT (SYSUTCDATETIME()),
     [UpdatedAt]        DATETIME2 (3)   NULL,
     [RowVer]           ROWVERSION      NOT NULL,
@@ -37,4 +49,10 @@ GO
 CREATE NONCLUSTERED INDEX [IX_SellerOrders_SellerCreatedAt]
     ON [ordering].[SellerOrders] ([SellerId] ASC, [CreatedAt] DESC)
     INCLUDE ([Status], [Total]);
+GO
+
+-- Seller orders waiting to be accepted (seller SLA auto-cancel job).
+CREATE NONCLUSTERED INDEX [IX_SellerOrders_Placed]
+    ON [ordering].[SellerOrders] ([Status] ASC, [CreatedAt] ASC)
+    WHERE ([Status] = 1);
 GO

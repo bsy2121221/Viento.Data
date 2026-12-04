@@ -1,4 +1,4 @@
-# Viento.Databases
+﻿# Viento.Databases
 
 SQL source for the VIENTO database. Scripts are **run manually in SSMS**; nothing here connects to a database by itself.
 
@@ -19,6 +19,18 @@ SQL source for the VIENTO database. Scripts are **run manually in SSMS**; nothin
 | 3 | `Scripts/Phase3_Deploy.sql` | `catalog` (categories, brands, attributes and values, category attributes, products, variants, variant and product attribute values, specs, highlights, images, status history) and `inventory` (stock, stock movements) tables, 6 table types, 27 catalog/inventory procedures, 2 new seller procedures, `sellers.SellerCategories.CategoryId`. Seed: category tree (12 + 31 sub-categories), Colour/Size/Shoe size/Material/Occasion, the VIENTo brand, the **VIENTo Official Store** seller and its 17 products |
 
 | 4 | `Scripts/Phase4_Deploy.sql` | `cart` (carts, cart items, wishlists, recently viewed), `promotions` (coupons, coupon categories/products/sellers, coupon usage), `ordering` (checkout sessions, orders, order addresses, seller orders, order items, status history, order number counters), `payments` (payment intents, payment transactions, webhook events) and `inventory.StockReservations` tables, 3 table types, 41 procedures. Seed: the `promotions.manage` admin permission and 3 sample coupons (WELCOME100, SAVE10, FREESHIP) |
+| 5 | `Scripts/Phase5_Deploy.sql` | `shipping` (courier partners, shipments, shipment items, tracking events), `payments.Refunds` / `CodCollections`, `ordering` (cancellations, returns/exchanges, return photos, GST invoice/credit-note series and documents) tables; 3 table types; fulfilment, shipping, returns, refunds, invoice and credit-note procedures; extends Phase 4 order tables with delivery/refund/parcel fields. Seed: courier partners and the VIENTo Official Store pickup/registered address. |
+
+**Phase 5 notes:**
+- `Phase5_Deploy.sql` starts by adding the new columns to existing Phase 4 tables. It is safe to rerun against a Phase 4 database.
+- Fulfilment is per seller order; the parent order status is recalculated from all its seller orders.
+- Shipping: `Shipping:Provider` = `Simulated` (default: no real courier; generated AWB, label and tracking through `/shipping/simulated/{awb}/events`), `Shiprocket` (API credentials in user secrets/Key Vault; webhook URL `/api/v1/webhooks/shipping/shiprocket`, set the webhook token), or `None` (self-ship only). Sellers can self-ship in all modes.
+- The Phase 5 seed adds a **placeholder** Official Store pickup address (`CHANGE ME`). Replace it with the real warehouse address before testing or production. GSTIN and PAN are NULL until the business has provided the real values; do not run real customer invoices with placeholder business data.
+- Online refunds go through the original payment gateway. COD refunds are recorded as pending; the admin must transfer the money and enter the UTR at `/admin/refunds`.
+- Invoices and credit notes are generated as private PDFs by the API. Tax is GST-inclusive, split into CGST+SGST or IGST. Validate all legal/tax fields and rate / composite-supply treatment with the business's tax adviser before go-live.
+- Return photos are private files; the API validates image magic bytes and checks the buyer-specific storage prefix. The ImageSharp re-encoding/EXIF stripping mentioned in the cross-cutting plan is still Phase 8.
+- Seller acceptance SLA and refund/tracking retries run in `FulfilmentMaintenanceWorker`. Defaults: 48-hour acceptance SLA, gateway refund retries (5 attempts), tracking poll every 2 hours.
+- Admin returns/refunds/paid-not-placed endpoints require the already seeded `returns.manage` permission. Admins may need to sign in again after deploying if their JWT does not include it.
 
 **Phase 4 notes:**
 - **Checkout across modules.** Each procedure still writes only its own schema. Creating a checkout session

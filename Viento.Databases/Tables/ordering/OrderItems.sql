@@ -1,7 +1,8 @@
 -- An order line, with a snapshot of the product as it was sold (name, SKU, image, HSN, GST rate, prices).
 -- Status (also used by SellerOrders and Orders): 1 = Placed, 2 = Confirmed, 3 = Packed, 4 = ReadyToShip, 5 = Shipped,
 -- 6 = OutForDelivery, 7 = Delivered, 8 = Cancelled, 9 = ReturnRequested, 10 = Returned, 11 = RTO (returned to origin).
--- Only Placed is used in Phase 4; Phase 5 adds fulfilment, cancellation and returns.
+-- An active line follows its seller order's status; Cancelled lines stay 8; a delivered line in an open return is 9,
+-- and 10 once its whole quantity has been returned and refunded. ReturnedQty = quantity in returns not rejected/cancelled.
 -- LineTotal = UnitPrice * Qty - Discount (GST inclusive). TaxAmount = GST contained in LineTotal.
 CREATE TABLE [ordering].[OrderItems]
 (
@@ -25,6 +26,8 @@ CREATE TABLE [ordering].[OrderItems]
     [LineTotal]        DECIMAL (12, 2) NOT NULL,
     [ReturnPolicyDays] TINYINT         NOT NULL,
     [Status]           TINYINT         NOT NULL CONSTRAINT [DF_OrderItems_Status] DEFAULT (1),
+    [ReturnedQty]      INT             NOT NULL CONSTRAINT [DF_OrderItems_ReturnedQty] DEFAULT (0),
+    [CancelledAt]      DATETIME2 (3)   NULL,
     [CreatedAt]        DATETIME2 (3)   NOT NULL CONSTRAINT [DF_OrderItems_CreatedAt] DEFAULT (SYSUTCDATETIME()),
     [UpdatedAt]        DATETIME2 (3)   NULL,
     CONSTRAINT [PK_OrderItems] PRIMARY KEY CLUSTERED ([Id] ASC),
@@ -34,7 +37,8 @@ CREATE TABLE [ordering].[OrderItems]
     CONSTRAINT [CK_OrderItems_Status] CHECK ([Status] BETWEEN 1 AND 11),
     CONSTRAINT [CK_OrderItems_Qty] CHECK ([Qty] > 0),
     CONSTRAINT [CK_OrderItems_Amounts] CHECK ([UnitPrice] > 0 AND [Mrp] >= [UnitPrice] AND [Discount] >= 0 AND [TaxAmount] >= 0
-                                              AND [LineTotal] = [UnitPrice] * [Qty] - [Discount] AND [LineTotal] >= 0)
+                                              AND [LineTotal] = [UnitPrice] * [Qty] - [Discount] AND [LineTotal] >= 0),
+    CONSTRAINT [CK_OrderItems_ReturnedQty] CHECK ([ReturnedQty] >= 0 AND [ReturnedQty] <= [Qty])
 );
 GO
 
