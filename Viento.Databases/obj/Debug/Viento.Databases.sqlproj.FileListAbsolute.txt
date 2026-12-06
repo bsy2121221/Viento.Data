@@ -1,0 +1,8 @@
+C:\Users\bakumar\Documents\Project\Viento Project\Viento.Data\Viento.Databases\bin\Debug\Viento.Databases.dacpac
+C:\Users\bakumar\Documents\Project\Viento Project\Viento.Data\Viento.Databases\obj\Debug\Viento.Databases.sqlproj.AssemblyReference.cache
+C:\Users\bakumar\Documents\Project\Viento Project\Viento.Data\Viento.Databases\obj\Debug\Model.xml
+C:\Users\bakumar\Documents\Project\Viento Project\Viento.Data\Viento.Databases\obj\Debug\refactor.xml
+C:\Users\bakumar\Documents\Project\Viento Project\Viento.Data\Viento.Databases\obj\Debug\postdeploy.sql
+C:\Users\bakumar\Documents\Project\Viento Project\Viento.Data\Viento.Databases\obj\Debug\predeploy.sql
+C:\Users\bakumar\Documents\Project\Viento Project\Viento.Data\Viento.Databases\obj\Debug\Viento.Databases.dll
+C:\Users\bakumar\Documents\Project\Viento Project\Viento.Data\Viento.Databases\obj\Debug\Viento.Databases.pdb
