@@ -68,3 +68,10 @@ CREATE NONCLUSTERED INDEX [IX_Refunds_GatewayRefund]
     ON [payments].[Refunds] ([GatewayRefundId] ASC)
     WHERE ([GatewayRefundId] IS NOT NULL);
 GO
+
+-- Completed refunds by day (Phase 7 reconciliation).
+CREATE NONCLUSTERED INDEX [IX_Refunds_CompletedAt]
+    ON [payments].[Refunds] ([CompletedAt] ASC)
+    INCLUDE ([Amount], [Method], [Gateway], [RefType])
+    WHERE ([Status] = 3);
+GO

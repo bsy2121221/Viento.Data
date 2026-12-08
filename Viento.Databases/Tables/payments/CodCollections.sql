@@ -14,3 +14,10 @@ CREATE TABLE [payments].[CodCollections]
     CONSTRAINT [CK_CodCollections_Amount] CHECK ([Amount] >= 0)
 );
 GO
+
+-- Cash the courier still has to remit (Phase 7 reconciliation).
+CREATE NONCLUSTERED INDEX [IX_CodCollections_Unremitted]
+    ON [payments].[CodCollections] ([CollectedAt] ASC)
+    INCLUDE ([Amount])
+    WHERE ([RemittedAt] IS NULL);
+GO

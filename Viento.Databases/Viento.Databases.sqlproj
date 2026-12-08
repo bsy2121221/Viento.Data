@@ -102,6 +102,12 @@
     <Folder Include="Stored Procedures\promotions" />
     <Folder Include="Stored Procedures\ordering" />
     <Folder Include="Stored Procedures\payments" />
+    <Folder Include="Tables\finance" />
+    <Folder Include="Tables\audit" />
+    <Folder Include="Types\finance" />
+    <Folder Include="Stored Procedures\finance" />
+    <Folder Include="Stored Procedures\audit" />
+    <Folder Include="Stored Procedures\reporting" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="Tables\sellers\SellerAddresses.sql" />
@@ -442,6 +448,42 @@
     <Build Include="Types\content\HomeSectionItemTvp.sql" />
     <Build Include="Types\reviews\ReviewImageTvp.sql" />
     <Build Include="Types\support\TicketAttachmentTvp.sql" />
+    <Build Include="Schemas\audit.sql" />
+    <Build Include="Tables\finance\CommissionRules.sql" />
+    <Build Include="Tables\finance\Settlements.sql" />
+    <Build Include="Tables\finance\SellerLedger.sql" />
+    <Build Include="Tables\finance\SellerOrderPostings.sql" />
+    <Build Include="Tables\audit\AuditLog.sql" />
+    <Build Include="Types\finance\LedgerEntryTvp.sql" />
+    <Build Include="Stored Procedures\finance\usp_CommissionRule_List.sql" />
+    <Build Include="Stored Procedures\finance\usp_CommissionRule_Save.sql" />
+    <Build Include="Stored Procedures\finance\usp_CommissionRule_Delete.sql" />
+    <Build Include="Stored Procedures\finance\usp_Ledger_PostSellerOrder.sql" />
+    <Build Include="Stored Procedures\finance\usp_Ledger_List.sql" />
+    <Build Include="Stored Procedures\finance\usp_Ledger_Balance.sql" />
+    <Build Include="Stored Procedures\finance\usp_Adjustment_Create.sql" />
+    <Build Include="Stored Procedures\finance\usp_Posting_List.sql" />
+    <Build Include="Stored Procedures\finance\usp_Statement_Get.sql" />
+    <Build Include="Stored Procedures\finance\usp_Settlement_Get.sql" />
+    <Build Include="Stored Procedures\finance\usp_Settlement_Generate.sql" />
+    <Build Include="Stored Procedures\finance\usp_Settlement_List.sql" />
+    <Build Include="Stored Procedures\finance\usp_Settlement_MarkPaid.sql" />
+    <Build Include="Stored Procedures\finance\usp_Settlement_Cancel.sql" />
+    <Build Include="Stored Procedures\finance\usp_Finance_Overview.sql" />
+    <Build Include="Stored Procedures\ordering\usp_SellerOrder_ListForPosting.sql" />
+    <Build Include="Stored Procedures\ordering\usp_SellerOrder_SetFinance.sql" />
+    <Build Include="Stored Procedures\payments\usp_CodCollection_List.sql" />
+    <Build Include="Stored Procedures\payments\usp_CodCollection_MarkRemitted.sql" />
+    <Build Include="Stored Procedures\audit\usp_Audit_Write.sql" />
+    <Build Include="Stored Procedures\audit\usp_Audit_List.sql" />
+    <Build Include="Stored Procedures\reporting\usp_Admin_Dashboard.sql" />
+    <Build Include="Stored Procedures\reporting\usp_Sales_Daily.sql" />
+    <Build Include="Stored Procedures\reporting\usp_TopProducts.sql" />
+    <Build Include="Stored Procedures\reporting\usp_TopSellers.sql" />
+    <Build Include="Stored Procedures\reporting\usp_Returns_Report.sql" />
+    <Build Include="Stored Procedures\reporting\usp_Payments_Reconciliation.sql" />
+    <Build Include="Stored Procedures\reporting\usp_SellerPayables_Report.sql" />
+    <Build Include="Stored Procedures\reporting\usp_Seller_Dashboard.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Scripts\Phase1_Deploy.sql" />
@@ -470,5 +512,9 @@
     <None Include="Seed\notifications.Templates_Core.sql" />
     <None Include="Seed\notifications.Templates_Reviews.sql" />
     <None Include="Seed\notifications.Templates_Support.sql" />
+    <None Include="Upgrade\Phase7_ExistingTables.sql" />
+    <None Include="Seed\finance.CommissionRules.sql" />
+    <None Include="Seed\notifications.Templates_Finance.sql" />
+    <None Include="Scripts\Phase7_Deploy.sql" />
   </ItemGroup>
 </Project>

@@ -56,3 +56,9 @@ CREATE NONCLUSTERED INDEX [IX_SellerOrders_Placed]
     ON [ordering].[SellerOrders] ([Status] ASC, [CreatedAt] ASC)
     WHERE ([Status] = 1);
 GO
+
+-- Delivered seller orders whose money is not yet posted to the seller ledger (Phase 7 finance job).
+CREATE NONCLUSTERED INDEX [IX_SellerOrders_AwaitingPosting]
+    ON [ordering].[SellerOrders] ([DeliveredAt] ASC)
+    WHERE ([Status] = 7 AND [NetPayable] IS NULL);
+GO

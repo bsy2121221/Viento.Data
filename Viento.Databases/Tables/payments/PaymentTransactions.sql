@@ -21,3 +21,9 @@ CREATE TABLE [payments].[PaymentTransactions]
     CONSTRAINT [CK_PaymentTransactions_Amount] CHECK ([Amount] >= 0)
 );
 GO
+
+-- Payments reconciliation by day (Phase 7).
+CREATE NONCLUSTERED INDEX [IX_PaymentTransactions_CreatedAt]
+    ON [payments].[PaymentTransactions] ([CreatedAt] ASC)
+    INCLUDE ([IntentId], [Amount], [Status], [Method]);
+GO

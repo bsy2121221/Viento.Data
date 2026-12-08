@@ -63,3 +63,9 @@ GO
 CREATE NONCLUSTERED INDEX [IX_ReturnRequests_SellerOrder]
     ON [ordering].[ReturnRequests] ([SellerOrderId] ASC);
 GO
+
+-- Returns reports by date (Phase 7).
+CREATE NONCLUSTERED INDEX [IX_ReturnRequests_RequestedAt]
+    ON [ordering].[ReturnRequests] ([RequestedAt] ASC)
+    INCLUDE ([SellerId], [Type], [Status], [ReasonCode], [RefundAmount]);
+GO
