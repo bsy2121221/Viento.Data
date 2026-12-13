@@ -1,5 +1,5 @@
 -- Successful sign-in: updates LastLoginAt, clears failed-attempt counters and writes the audit row.
--- @Method: 1 = Otp, 2 = Password, 3 = Refresh.
+-- @Method: 1 = Otp, 2 = Password, 3 = Refresh, 5 = Google, 6 = Facebook.
 CREATE OR ALTER PROCEDURE [identity].[usp_User_RecordLogin]
     @UserId     BIGINT,
     @Method     TINYINT,
@@ -15,7 +15,7 @@ BEGIN
 
     BEGIN TRAN;
 
-    IF @Method IN (1, 2)
+    IF @Method IN (1, 2, 5, 6)
         UPDATE [identity].[Users]
         SET [LastLoginAt] = @Now, [FailedLoginCount] = 0, [LockoutEndAt] = NULL
         WHERE [Id] = @UserId;

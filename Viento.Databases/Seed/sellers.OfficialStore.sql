@@ -11,7 +11,7 @@ SELECT @UserId = [Id], @PersonId = [PersonId] FROM [identity].[Users] WHERE [Mob
 IF @UserId IS NULL
 BEGIN
     INSERT INTO [people].[Persons] ([FirstName], [LastName], [Email], [CreatedAt])
-    VALUES (N'VIENTo', N'Official Store', N'store@vientodemo.com', @Now);
+    VALUES (N'VIENTo', N'Official Store', N'admin@vientobazar.com', @Now);
     SET @PersonId = SCOPE_IDENTITY();
 
     INSERT INTO [identity].[Users] ([PersonId], [MobileE164], [MobileVerifiedAt], [Status], [CreatedAt])
@@ -46,7 +46,7 @@ BEGIN
     VALUES
         ('VSVIENTO01', @UserId, N'VIENTo Official Store', 'viento-official',
          N'Sealing machines, handcrafted décor and dinnerware, sold and shipped directly by VIENTo.',
-         N'store@vientodemo.com', 5, 1, @Now, @Now, @Now, @UserId);
+         N'admin@vientobazar.com', 5, 1, @Now, @Now, @Now, @UserId);
     SET @SellerId = SCOPE_IDENTITY();
 
     INSERT INTO [sellers].[SellerContacts] ([SellerId], [PersonId], [Role], [CreatedAt], [CreatedBy])

@@ -1,15 +1,13 @@
 -- Seed (Phase 6): the static pages that were hard-coded in the storefront (About, Shipping, Returns, Privacy, Terms)
 -- plus a new FAQ page. Body is Markdown. Safe to re-run: a page is added only when its slug does not exist yet, so the
 -- admin's edits are kept. These are system pages (linked from the footer): they cannot be deleted.
--- The text is sample wording prepared for the demo; the business must supply and approve the final legal text.
+-- The business must review and approve the final legal text (edit it in Admin > Pages).
 DECLARE @Pages TABLE ([Slug] VARCHAR (80), [Title] NVARCHAR (150), [MetaDescription] NVARCHAR (300), [PageGroup] VARCHAR (20),
                       [SortOrder] INT, [Body] NVARCHAR (MAX));
 
 INSERT INTO @Pages VALUES
 ('about', N'About Us', N'VIENTo: packaging tools, handcrafted décor and a growing marketplace of trusted Indian sellers.', 'info', 10,
-N'> Sample company text prepared for the demo. Final wording will be supplied by VIENTo.
-
-## Packaging tools and handcrafted décor, made to last.
+N'## Packaging tools and handcrafted décor, made to last.
 
 VIENTo started with one goal: give small businesses packaging equipment that is simple, reliable and fairly priced. Today our poly sealers, impulse sealers and band sealers are used by sweet shops, bakeries, spice packers and wholesalers across India.
 
@@ -34,9 +32,7 @@ We ship across India, with free delivery on orders above ₹2,000 and tracking o
 [Shop products](/products) · [Contact us](/contact)'),
 
 ('shipping', N'Shipping Policy', N'Dispatch times, delivery timelines and shipping charges on VIENTo.', 'policy', 10,
-N'> Sample policy text prepared for the demo. Final wording will be supplied by VIENTo.
-
-## Dispatch time
+N'## Dispatch time
 Orders placed before 4 PM on a business day are packed and dispatched within 24 hours. Orders placed on Sundays and public holidays are dispatched the next business day.
 
 ## Delivery timelines
@@ -49,9 +45,7 @@ Shipping is free for orders of ₹2,000 and above. A flat charge of ₹99 applie
 If the outer carton is visibly damaged, please record an unboxing video and contact support within 48 hours so we can arrange a replacement.'),
 
 ('returns', N'Returns & Warranty', N'Return window, warranty cover and how to raise a return on VIENTo.', 'policy', 20,
-N'> Sample policy text prepared for the demo. Final wording will be supplied by VIENTo.
-
-## 1-year guarantee
+N'## 1-year guarantee
 VIENTo sealing machines carry a one-year manufacturer guarantee against manufacturing defects from the date of delivery.
 
 ## What is covered
@@ -64,9 +58,7 @@ Unused products in original packaging can be returned within 7 days of delivery.
 Open **My Orders**, choose the delivered order and select **Return or exchange**. You can also contact support with your order number, a short description and a photo or video of the issue. Our team responds within one business day.'),
 
 ('privacy', N'Privacy Policy', N'What personal information VIENTo collects and how it is used.', 'policy', 30,
-N'> Sample policy text prepared for the demo. Final wording will be supplied by VIENTo.
-
-## Information we collect
+N'## Information we collect
 We collect the name, contact details and shipping address you provide at checkout so that we can deliver your order and keep you updated.
 
 ## How we use it
@@ -79,16 +71,11 @@ Payments are handled by a certified payment gateway. VIENTo does not store card 
 We send order, delivery, return and refund updates by SMS, email and in your account. You can choose which optional updates you receive in your account settings.'),
 
 ('terms', N'Terms of Use', N'The terms that apply when you use the VIENTo marketplace.', 'policy', 40,
-N'> Sample policy text prepared for the demo. Final wording will be supplied by VIENTo.
-
-## Demo website
-This website is a client demonstration. Products, prices, stock levels, orders and testimonials are sample data and do not represent real offers.
-
-## Orders
-Orders placed in the test environment are simulated. No goods will be shipped and no payment will be collected.
+N'## Orders
+An order is confirmed once you receive the order confirmation by SMS or email. A seller may cancel an order if an item is unavailable; any amount you paid is then refunded to the original payment method.
 
 ## Product information
-Specifications are provided for illustration and will be confirmed by VIENTo before the production launch.'),
+Product descriptions, images and specifications are provided by VIENTo and its sellers. If an item you receive does not match its description, you can request a return under our Returns policy.'),
 
 ('faq', N'Frequently asked questions', N'Answers to common questions about orders, payment, delivery, returns, refunds and selling on VIENTo.', 'help', 10,
 N'## Orders

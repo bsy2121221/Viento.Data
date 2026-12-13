@@ -157,6 +157,14 @@
     <Build Include="Stored Procedures\people\usp_PersonAddress_Create.sql" />
     <Build Include="Stored Procedures\people\usp_Country_List.sql" />
     <Build Include="Stored Procedures\identity\usp_User_SetPerson.sql" />
+    <Build Include="Stored Procedures\identity\usp_User_CreateByEmail.sql" />
+    <Build Include="Stored Procedures\identity\usp_User_SetPassword.sql" />
+    <Build Include="Stored Procedures\identity\usp_User_ListAdmins.sql" />
+    <Build Include="Stored Procedures\identity\usp_UserToken_Create.sql" />
+    <Build Include="Stored Procedures\identity\usp_UserToken_Consume.sql" />
+    <Build Include="Stored Procedures\identity\usp_ExternalLogin_Find.sql" />
+    <Build Include="Stored Procedures\identity\usp_ExternalLogin_Link.sql" />
+    <Build Include="Stored Procedures\identity\usp_User_CreateExternal.sql" />
     <Build Include="Stored Procedures\identity\usp_User_RegisterByMobile.sql" />
     <Build Include="Stored Procedures\identity\usp_User_RecordLoginFailure.sql" />
     <Build Include="Stored Procedures\identity\usp_User_RecordLogin.sql" />
@@ -175,6 +183,8 @@
     <Build Include="Tables\people\Countries.sql" />
     <Build Include="Tables\people\Addresses.sql" />
     <Build Include="Tables\identity\Users.sql" />
+    <Build Include="Tables\identity\UserLogins.sql" />
+    <Build Include="Tables\identity\UserTokens.sql" />
     <Build Include="Tables\identity\UserRoles.sql" />
     <Build Include="Tables\identity\Roles.sql" />
     <Build Include="Tables\identity\RolePermissions.sql" />
@@ -426,6 +436,9 @@
     <Build Include="Stored Procedures\support\usp_Ticket_List.sql" />
     <Build Include="Stored Procedures\support\usp_Ticket_StatusCounts.sql" />
     <Build Include="Stored Procedures\support\usp_Ticket_Update.sql" />
+    <Build Include="Stored Procedures\support\usp_ContactMessage_Create.sql" />
+    <Build Include="Stored Procedures\support\usp_ContactMessage_List.sql" />
+    <Build Include="Stored Procedures\support\usp_ContactMessage_SetStatus.sql" />
     <Build Include="Tables\content\Banners.sql" />
     <Build Include="Tables\content\CmsPages.sql" />
     <Build Include="Tables\content\HomeSectionItems.sql" />
@@ -445,6 +458,7 @@
     <Build Include="Tables\support\TicketAttachments.sql" />
     <Build Include="Tables\support\TicketMessages.sql" />
     <Build Include="Tables\support\Tickets.sql" />
+    <Build Include="Tables\support\ContactMessages.sql" />
     <Build Include="Types\content\HomeSectionItemTvp.sql" />
     <Build Include="Types\reviews\ReviewImageTvp.sql" />
     <Build Include="Types\support\TicketAttachmentTvp.sql" />
@@ -516,5 +530,9 @@
     <None Include="Seed\finance.CommissionRules.sql" />
     <None Include="Seed\notifications.Templates_Finance.sql" />
     <None Include="Scripts\Phase7_Deploy.sql" />
+    <None Include="Scripts\SocialLogin_Deploy.sql" />
+    <None Include="Upgrade\SocialLogin_ExistingTables.sql" />
+    <None Include="Upgrade\SocialLogin_RemoveDemoContent.sql" />
+    <None Include="Seed\notifications.Templates_Admin.sql" />
   </ItemGroup>
 </Project>

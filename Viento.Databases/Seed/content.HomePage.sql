@@ -99,10 +99,9 @@ BEGIN
            (@Id, 'perk', 'package-check', N'Easy listing', N'Our team helps you list your catalogue.', 3),
            (@Id, 'perk', 'indian-rupee', N'Regular payouts', N'Earnings settled straight to your bank.', 4);
 
-    -- 10 Testimonials (demo samples)
-    INSERT INTO [content].[HomeSections] ([Type], [Name], [Eyebrow], [Title], [Subtitle], [SourceRule], [SortOrder])
-    VALUES ('testimonials', N'Testimonials', N'What customers say', N'Real stories from our customers',
-            N'These testimonials are illustrative samples for the client presentation.', N'{"demo":true}', 100);
+    -- 10 Testimonials: added switched off (IsActive = 0). Replace the items with real customer reviews, then switch it on in Admin > Home page.
+    INSERT INTO [content].[HomeSections] ([Type], [Name], [Eyebrow], [Title], [Subtitle], [SourceRule], [SortOrder], [IsActive])
+    VALUES ('testimonials', N'Testimonials', N'What customers say', N'Stories from our customers', NULL, NULL, 100, 0);
     SET @Id = SCOPE_IDENTITY();
     INSERT INTO [content].[HomeSectionItems] ([SectionId], [ItemType], [Title], [Subtitle], [Body], [SortOrder])
     VALUES (@Id, 'testimonial', N'Meera K.', N'Home bakery, Pune', N'Our cookie pouches finally look shop-ready. The seal is neat and the machine heats up in seconds.', 1),

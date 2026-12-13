@@ -1,6 +1,6 @@
 -- Loads everything needed to sign a user in, by exactly one of @UserId, @MobileE164 or @Email.
 -- Result sets: 1) user row (0 or 1), 2) role names, 3) permission codes.
--- PasswordHash is returned for the admin login check only; the API never sends it to clients.
+-- PasswordHash is returned for the password checks only; the API never sends it to clients.
 CREATE OR ALTER PROCEDURE [identity].[usp_User_GetAuth]
     @UserId     BIGINT         = NULL,
     @MobileE164 VARCHAR (16)   = NULL,
@@ -19,7 +19,7 @@ BEGIN
     );
 
     SELECT
-        [Id], [PersonId], [MobileE164], [MobileVerifiedAt], [Email], [PasswordHash],
+        [Id], [PersonId], [MobileE164], [MobileVerifiedAt], [Email], [EmailVerifiedAt], [PasswordHash],
         [Status], [SecurityStamp], [FailedLoginCount], [LockoutEndAt], [LastLoginAt], [CreatedAt]
     FROM [identity].[Users]
     WHERE [Id] = @Id;

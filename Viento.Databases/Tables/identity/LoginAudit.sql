@@ -1,4 +1,4 @@
--- Every sign-in attempt, successful or not. Method: 1 = Otp, 2 = Password, 3 = Refresh, 4 = Logout.
+-- Every sign-in attempt, successful or not. Method: 1 = Otp, 2 = Password, 3 = Refresh, 4 = Logout, 5 = Google, 6 = Facebook.
 -- IP addresses are stored as HMAC hashes, never in clear text.
 CREATE TABLE [identity].[LoginAudit]
 (
@@ -12,7 +12,7 @@ CREATE TABLE [identity].[LoginAudit]
     [UserAgent]     NVARCHAR (256) NULL,
     [At]            DATETIME2 (3)  NOT NULL CONSTRAINT [DF_LoginAudit_At] DEFAULT (SYSUTCDATETIME()),
     CONSTRAINT [PK_LoginAudit] PRIMARY KEY CLUSTERED ([Id] ASC),
-    CONSTRAINT [CK_LoginAudit_Method] CHECK ([Method] BETWEEN 1 AND 4)
+    CONSTRAINT [CK_LoginAudit_Method] CHECK ([Method] BETWEEN 1 AND 6)
 );
 GO
 
