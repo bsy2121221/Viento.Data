@@ -5,7 +5,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
 
-    SELECT [Category], [SmsEnabled], [EmailEnabled], [UpdatedAt]
+    SELECT [Category], [SmsEnabled], [EmailEnabled], [WhatsAppEnabled], [UpdatedAt]
     FROM [notifications].[UserNotificationPreferences]
     WHERE [UserId] = @UserId;
 END

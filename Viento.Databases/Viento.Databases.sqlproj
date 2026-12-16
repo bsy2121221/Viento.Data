@@ -449,6 +449,7 @@
     <Build Include="Tables\notifications\NotificationTemplates.sql" />
     <Build Include="Tables\notifications\SmsLogs.sql" />
     <Build Include="Tables\notifications\UserNotificationPreferences.sql" />
+    <Build Include="Tables\notifications\WhatsAppLogs.sql" />
     <Build Include="Tables\reviews\ProductAnswers.sql" />
     <Build Include="Tables\reviews\ProductQuestions.sql" />
     <Build Include="Tables\reviews\ReviewImages.sql" />
@@ -534,5 +535,8 @@
     <None Include="Upgrade\SocialLogin_ExistingTables.sql" />
     <None Include="Upgrade\SocialLogin_RemoveDemoContent.sql" />
     <None Include="Seed\notifications.Templates_Admin.sql" />
+    <None Include="Seed\notifications.Templates_WhatsApp.sql" />
+    <None Include="Upgrade\WhatsAppNotifications_ExistingTables.sql" />
+    <None Include="Scripts\WhatsAppNotifications_Deploy.sql" />
   </ItemGroup>
 </Project>

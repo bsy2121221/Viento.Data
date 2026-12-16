@@ -1,9 +1,11 @@
--- Saves one category's SMS / email switches for a user (insert or update).
+-- Saves one category's SMS / email / WhatsApp switches for a user (insert or update).
+-- @WhatsAppEnabled NULL keeps the saved value (on for a new row), so an older API build that does not send it still works.
 CREATE OR ALTER PROCEDURE [notifications].[usp_Preference_Save]
-    @UserId       BIGINT,
-    @Category     VARCHAR (20),
-    @SmsEnabled   BIT,
-    @EmailEnabled BIT
+    @UserId          BIGINT,
+    @Category        VARCHAR (20),
+    @SmsEnabled      BIT,
+    @EmailEnabled    BIT,
+    @WhatsAppEnabled BIT = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -15,12 +17,13 @@ BEGIN
     BEGIN TRAN;
 
     UPDATE [notifications].[UserNotificationPreferences] WITH (UPDLOCK, HOLDLOCK)
-    SET [SmsEnabled] = @SmsEnabled, [EmailEnabled] = @EmailEnabled, [UpdatedAt] = SYSUTCDATETIME()
+    SET [SmsEnabled] = @SmsEnabled, [EmailEnabled] = @EmailEnabled, [WhatsAppEnabled] = ISNULL(@WhatsAppEnabled, [WhatsAppEnabled]),
+        [UpdatedAt] = SYSUTCDATETIME()
     WHERE [UserId] = @UserId AND [Category] = @Category;
 
     IF @@ROWCOUNT = 0
-        INSERT INTO [notifications].[UserNotificationPreferences] ([UserId], [Category], [SmsEnabled], [EmailEnabled])
-        VALUES (@UserId, @Category, @SmsEnabled, @EmailEnabled);
+        INSERT INTO [notifications].[UserNotificationPreferences] ([UserId], [Category], [SmsEnabled], [EmailEnabled], [WhatsAppEnabled])
+        VALUES (@UserId, @Category, @SmsEnabled, @EmailEnabled, ISNULL(@WhatsAppEnabled, 1));
 
     COMMIT;
 END
