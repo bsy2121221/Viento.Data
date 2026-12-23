@@ -58,7 +58,7 @@ GO
 -- Storefront listing: live products by category, with what the filters need.
 CREATE NONCLUSTERED INDEX [IX_Products_Listing]
     ON [catalog].[Products] ([Status] ASC, [IsDeleted] ASC, [CategoryId] ASC)
-    INCLUDE ([SellerId], [BrandId], [MinPrice], [MaxDiscountPercent], [AvgRating], [ApprovedAt]);
+    INCLUDE ([SellerId], [BrandId], [MinPrice], [MaxDiscountPercent], [AvgRating], [ApprovedAt], [IsFeatured], [Name]); -- Phase 8: + IsFeatured, Name
 GO
 
 CREATE NONCLUSTERED INDEX [IX_Products_Seller]
